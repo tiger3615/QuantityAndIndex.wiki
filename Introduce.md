@@ -11,5 +11,10 @@ Code is DBIndex = currentServerIndex % DBInstanceQuantity.
 # How to use QnI?
 1. Put QnI.jar in classpath.
 2. Configure file.
+`{
+	"IPs":["100.120.5.13","100.120.5.31"],
+	"port":2001,
+	"scanServerIntervalms":1000
+}`
 3. Code:`QnI.init();// call once
    System.out.println(QnI.getServerSizeAndIndex());`
