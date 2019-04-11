@@ -1,0 +1,15 @@
+# What is QuantityAndIndex(QnI)?
+QnI can calculate how many server instance running in a group, which named "Quantity"; and figure out the sequence number named "Index" which start from 0 by compare IP.
+
+# Why we need Quantity and Index?
+These numbers are very useful for assign data which process by many app instances by formula targetNumber%Quantity == Index.
+* Scenario 1:  Many App instance fetch data from DB, how to assign to different App server node.
+SQL is ... where id%AppInstanceQuantity == currentServerIndex
+* Scenario 2: There are 4 slave DB, Which one should current App instance node to read?
+Code is DBIndex = currentServerIndex % DBInstanceQuantity.
+
+# How to use QnI?
+1. Put QnI.jar in classpath.
+2. Configure file.
+3. Code:`QnI.init();// call once
+   System.out.println(QnI.getServerSizeAndIndex());`
