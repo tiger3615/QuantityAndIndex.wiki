@@ -14,7 +14,8 @@ Code is DBIndex = currentServerIndex % DBInstanceQuantity.
 `{
 	"IPs":["100.120.5.13","100.120.5.31"],
 	"port":2001,
-	"scanServerIntervalms":1000
+	"scanServerIntervalMs":2000,
+	"registerIntervalMs":1000
 }`
-3. Code:`QnI.init();// call once
-   System.out.println(QnI.getServerSizeAndIndex());`
+3. Code:`QnI.init();
+		QnI.getServerQuantity();QnI.getSelfIndex();`
